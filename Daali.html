@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joyeux Anniversaire !</title>
+    <!-- Chargement de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chargement de la police Playfair Display pour un style plus romantique et élégant -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    <style>
+        /* Configuration de la police Playfair Display */
+        html { font-family: 'Playfair Display', serif; }
+
+        /* Style pour l'image de fond */
+        .bg-festif {
+            /* Remplacez cette URL par votre propre image si vous le souhaitez ! */
+            background-image: url('https://placehold.co/1920x1080/FFD700/800080?text=Heureux+Anniversaire');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; /* Rend l'image fixe lors du défilement */
+        }
+
+        /* Style de la bulle flottante */
+        #floating-bubble {
+            animation: bounce 4s infinite ease-in-out;
+            transition: transform 0.3s ease;
+            box-shadow: 0 0 20px rgba(255, 105, 180, 0.8), 0 0 40px rgba(255, 105, 180, 0.4);
+        }
+
+        #floating-bubble:hover {
+            transform: scale(1.1);
+        }
+
+        /* Animation de flottement */
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-30px); }
+        }
+
+        /* Style et animation des cœurs */
+        .heart {
+            position: fixed;
+            pointer-events: none; /* Important pour ne pas bloquer les clics */
+            font-size: 2rem;
+            opacity: 1;
+            transform: scale(1);
+            animation: riseAndFade 4s ease-out forwards;
+        }
+
+        @keyframes riseAndFade {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            50% { opacity: 0.8; transform: translateY(-100px) scale(1.2); }
+            100% { transform: translateY(-200px) scale(1.5); opacity: 0; }
+        }
+
+        /* Style de la modale */
+        .modal-content {
+            animation: scaleIn 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+        }
+
+        @keyframes scaleIn {
+            0% { transform: scale(0.5); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+
+<body class="min-h-screen bg-festif flex items-center justify-center p-4" onclick="handleTouch(event)">
+
+    <!-- L'élément audio et le contrôle du volume ont été supprimés. -->
+
+    <!-- 1. BULLE FLOTTANTE -->
+    <button
+        id="floating-bubble"
+        class="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-20
+               w-24 h-24 sm:w-32 sm:h-32 md:w-40 md:h-40
+               bg-pink-500 hover:bg-pink-600 text-white font-bold
+               rounded-full flex items-center justify-center text-4xl sm:text-5xl cursor-pointer
+               shadow-lg transition-all"
+        onclick="showModal(event)"
+        aria-label="Cliquez pour le message d'anniversaire"
+    >
+        🎉
+    </button>
+
+    <!-- 2. MODALE MESSAGE D'ANNIVERSAIRE (Initialement cachée) -->
+    <div id="birthday-modal"
+         class="fixed inset-0 bg-black bg-opacity-70 z-30 hidden
+                flex items-center justify-center p-4 transition-opacity duration-300"
+         onclick="hideModal(event)">
+        <div class="modal-content bg-white p-8 sm:p-12 md:p-16 rounded-3xl max-w-lg w-full text-center
+                    shadow-2xl border-4 border-pink-400 transform scale-100"
+             onclick="event.stopPropagation()">
+            <!-- Empêche la fermeture lors d'un clic à l'intérieur de la modale -->
+
+            <div class="text-6xl mb-4 animate-pulse">🎂</div>
+            <h2 class="text-4xl sm:text-5xl font-extrabold text-purple-700 mb-4">
+                JOYEUX ANNIVERSAIRE MA DAALI !
+            </h2>
+            <p class="text-lg sm:text-xl text-gray-700 mb-6">
+                Que cette journée soit remplie de joie, de rires et de tout ce que ton cœur désire. Tu es la plus belle chose qui me soit arrivée.
+            </p>
+            <div class="text-2xl font-semibold text-pink-500">
+                Avec tout mon amour ❤️
+            </div>
+            
+            <!-- NOUVEAU: Bouton pour rediriger vers YouTube -->
+            <button class="mt-8 px-6 py-3 bg-red-600 text-white font-bold rounded-full
+                           hover:bg-red-700 transition duration-300 shadow-md mr-4"
+                    onclick="redirectToYoutube(event)">
+                Écoute la Chanson de Michel Sardou 🎶
+            </button>
+
+            <button class="mt-8 px-6 py-3 bg-purple-500 text-white font-bold rounded-full
+                           hover:bg-purple-600 transition duration-300 shadow-md"
+                    onclick="hideModal(event)">
+                Fermer
+            </button>
+        </div>
+    </div>
+
+    <!-- 3. CONTRÔLE DU VOLUME (Supprimé) -->
+
+    <script>
+        // Variables globales
+        const bubble = document.getElementById('floating-bubble');
+        const modal = document.getElementById('birthday-modal');
+
+        // --- 1. Redirection vers Youtube ---
+
+        /**
+         * Redirige l'utilisateur vers la vidéo YouTube spécifiée.
+         * @param {Event} event - L'événement de clic.
+         */
+        function redirectToYoutube(event) {
+            // Empêche la propagation du clic pour ne pas déclencher hideModal sur le conteneur parent
+            event.stopPropagation(); 
+            
+            // Ouvre le lien YouTube dans un nouvel onglet
+            window.open('https://www.youtube.com/watch?v=6YJ_V5V9Zek', '_blank');
+            
+            // Ferme la modale (optionnel, mais propre)
+            hideModal(event);
+        }
+
+        // --- 2. Gestion de la Modale ---
+
+        /**
+         * Affiche la modale du message d'anniversaire.
+         * @param {Event} event - L'événement de clic.
+         */
+        function showModal(event) {
+            // Empêche l'événement de se propager au body (pour ne pas générer un cœur en même temps)
+            event.stopPropagation();
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        /**
+         * Cache la modale.
+         * @param {Event} event - L'événement de clic.
+         */
+        function hideModal(event) {
+            // S'assure de ne cacher la modale que si l'on clique sur le fond ou le bouton
+            if (event.target === modal || event.target.tagName === 'BUTTON') {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        // --- 3. Gestion des cœurs au toucher/clic ---
+
+        const heartColors = ['#ff69b4', '#ff1493', '#ffc0cb', '#da70d6'];
+        const heartEmojis = ['💖', '❤️', '💜', '✨'];
+
+        /**
+         * Crée et anime un cœur à la position du clic/toucher.
+         * @param {Event} event - L'événement de clic ou de toucher.
+         */
+        function handleTouch(event) {
+            // Détermine les coordonnées du clic/toucher
+            let x, y;
+            if (event.touches) {
+                x = event.touches[0].clientX;
+                y = event.touches[0].clientY;
+            } else {
+                x = event.clientX;
+                y = event.clientY;
+            }
+
+            // Crée l'élément cœur
+            const heart = document.createElement('div');
+            heart.innerHTML = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+            heart.classList.add('heart');
+            heart.style.left = `${x}px`;
+            heart.style.top = `${y}px`;
+            heart.style.color = heartColors[Math.floor(Math.random() * heartColors.length)];
+
+            document.body.appendChild(heart);
+
+            // Supprime l'élément après la fin de l'animation (4 secondes)
+            setTimeout(() => {
+                heart.remove();
+            }, 4000);
+        }
+
+        // Écoute les événements de toucher (pour les mobiles)
+        document.body.addEventListener('touchstart', handleTouch);
+
+    </script>
+</body>
+</html>
